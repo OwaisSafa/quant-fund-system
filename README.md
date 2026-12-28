@@ -98,6 +98,13 @@ to the `earnings_variance` EPS-stdev proxy as a separate sub-metric since
 their units differ. Re-run fundamentals ingestion after migration 006 to
 backfill. `factor_scores.decile_rank` stays NULL (DESIGN.md fix #5).
 
+## Stage 3 — ML Ranking validation
+
+`scripts/train_ml_ranking_model.py` reports purged walk-forward metrics
+(`src/scoring/validation.py`): expanding folds, 1-month embargo, AUC,
+precision@decile vs ~10% base, IC. Training joins feature month M to
+month M+1's label — the old same-month join leaked forward returns.
+
 ## Fundamentals are point-in-time
 
 EDGAR `filed` dates define `filed_date` (latest input filing, never period
